@@ -82,10 +82,10 @@ export function Hero({ onStartLearning, onExploreRoadmap, onOpenSearch }: HeroPr
               <div className="pillar-icon-wrapper mb-3">
                 <Database size={22} />
               </div>
-              <span className="pillar-step-badge">Fase 1 (Pertemuan 1 - 3)</span>
-              <h5 className="fw-bold mb-2 text-white">Fondasi Data & EDA</h5>
+              <span className="pillar-step-badge">Fase 1 (Minggu 1 - 3)</span>
+              <h2 className="pillar-title fw-bold mb-2 text-white">Divisi Data: Ingestion to EDA</h2>
               <p className="text-secondary text-sm mb-0">
-                Setup lingkungan kerja, komputasi numerik array NumPy, pembersihan data tabular Pandas, dan eksplorasi visual grafik dengan Matplotlib & Seaborn.
+                Penarikan data mentah web scraping (BeautifulSoup) dan SQL, pembersihan outlier IQR & KNN Imputer, scaling, serta Statistical EDA end-to-end.
               </p>
             </div>
           </div>
@@ -95,10 +95,10 @@ export function Hero({ onStartLearning, onExploreRoadmap, onOpenSearch }: HeroPr
               <div className="pillar-icon-wrapper mb-3">
                 <Cpu size={22} />
               </div>
-              <span className="pillar-step-badge">Fase 2 (Pertemuan 4 - 6)</span>
-              <h5 className="fw-bold mb-2 text-white">Machine Learning</h5>
+              <span className="pillar-step-badge">Fase 2 (Minggu 4 - 6)</span>
+              <h2 className="pillar-title fw-bold mb-2 text-white">Divisi ML: Text to Modeling</h2>
               <p className="text-secondary text-sm mb-0">
-                Pemodelan prediktif Supervised Regresi & Klasifikasi (Random Forest), evaluasi Confusion Matrix & F1-Score, hingga Unsupervised K-Means Clustering.
+                Pembersihan data teks (tokenisasi & stopwords), rekayasa fitur numerik BoW & TF-IDF, pemodelan Naïve Bayes, serta evaluasi Confusion Matrix & F1-Score.
               </p>
             </div>
           </div>
@@ -108,10 +108,10 @@ export function Hero({ onStartLearning, onExploreRoadmap, onOpenSearch }: HeroPr
               <div className="pillar-icon-wrapper mb-3">
                 <Sparkles size={22} />
               </div>
-              <span className="pillar-step-badge">Fase 3 (Pertemuan 7 - 9)</span>
-              <h5 className="fw-bold mb-2 text-white">Artificial Intelligence</h5>
+              <span className="pillar-step-badge">Fase 3 (Minggu 7 - 9)</span>
+              <h2 className="pillar-title fw-bold mb-2 text-white">Divisi AI: Deep Learning & LLM</h2>
               <p className="text-secondary text-sm mb-0">
-                Arsitektur Jaringan Saraf Tiruan Deep Learning (MLP), Natural Language Processing (NLP Text Sentiment), pemanfaatan LLM modern, dan Web Capstone Showcase.
+                Jaringan Saraf Tiruan, Word Embedding semantik, arsitektur Transformer (BERT & GPT), inferensi HuggingFace, hingga Fine-Tuning QLoRA & demo Gradio.
               </p>
             </div>
           </div>

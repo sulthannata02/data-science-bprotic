@@ -4,7 +4,6 @@ import React from 'react';
 import { Meeting } from '@/types/course';
 import { meetingsData } from '@/data/courseData';
 import { CodeBlock } from '@/components/CodeBlock';
-import { QuizCheckpoint } from '@/components/QuizCheckpoint';
 import { useProgress } from '@/context/ProgressContext';
 import {
   FileText,
@@ -16,10 +15,6 @@ import {
   BookOpen,
   ArrowLeft,
   ArrowRight,
-  Info,
-  Lightbulb,
-  AlertTriangle,
-  Award,
   Layers,
   ChevronDown,
 } from 'lucide-react';
@@ -44,70 +39,72 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
 
   return (
     <article className="meeting-viewer-container" id="materi">
-      {/* Top Meeting Switcher Ribbon (Relocated here from navbar for maximum cleanliness) */}
-      <div className="meeting-switcher-card p-3 p-md-4 rounded-4 mb-4 border border-subtle bg-glass shadow-sm">
-        <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+      {/* Quick Meeting Jump Dropdown & Ribbon */}
+      <div className="quick-switch-bar p-3 rounded-4 mb-4 bg-glass border border-subtle">
+        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
           <div className="d-flex align-items-center gap-2">
-            <span className="switcher-icon-tag">
-              <Layers size={18} />
-            </span>
-            <div>
-              <span className="switcher-title fw-bold text-sm d-block">Pilih Materi Pertemuan:</span>
-              <span className="text-xs text-secondary">
-                Klik tombol di bawah atau gunakan menu dropdown untuk berpindah materi
-              </span>
-            </div>
-          </div>
-
-          {/* Quick Select Dropdown */}
-          <div className="meeting-direct-select">
-            <div className="custom-select-wrapper">
-              <select
-                className="custom-select-field"
-                value={meeting.id}
-                onChange={(e) => onSelectMeeting(Number(e.target.value))}
-                aria-label="Pilih Pertemuan"
+            <Layers size={18} className="text-accent flex-shrink-0" />
+            <div className="dropdown w-100 w-md-auto">
+              <button
+                className="btn-dropdown-select d-flex align-items-center justify-content-between gap-3 text-start"
+                type="button"
+                id="dropdownMeetingSelect"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
               >
-                {Object.values(meetingsData).map((m) => {
-                  const isMCompleted = isMeetingCompleted(m.id);
-                  return (
-                    <option key={m.id} value={m.id}>
-                      {isMCompleted ? '✓ ' : ''}Pertemuan {m.weekNumber}: {m.title}
-                    </option>
-                  );
-                })}
-              </select>
-              <ChevronDown size={14} className="select-chevron" />
+                <span className="fw-semibold text-sm">
+                  Pertemuan {meeting.weekNumber}: {meeting.title}
+                </span>
+                <ChevronDown size={16} className="text-secondary" />
+              </button>
+              <ul className="dropdown-menu dropdown-menu-dark shadow-lg border border-subtle" aria-labelledby="dropdownMeetingSelect">
+                {Object.values(meetingsData).map((m) => (
+                  <li key={m.id}>
+                    <button
+                      className={`dropdown-item d-flex align-items-center justify-content-between ${
+                        m.id === meeting.id ? 'active' : ''
+                      }`}
+                      onClick={() => onSelectMeeting(m.id)}
+                    >
+                      <span className="text-sm">
+                        P{m.weekNumber}: {m.title}
+                      </span>
+                      {isMeetingCompleted(m.id) && (
+                        <CheckCircle2 size={14} className="text-success ms-2" />
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
 
-        {/* 9 Meeting Interactive Buttons Ribbon */}
-        <div className="meeting-pills-row mt-3 pt-3 border-top border-subtle d-flex flex-wrap gap-2">
+        {/* 9 Meetings Quick Switch Ribbon */}
+        <div className="quick-jump-ribbon d-flex align-items-center gap-2 mt-3 overflow-x-auto pb-1">
           {Object.values(meetingsData).map((m) => {
-            const isActive = m.id === meeting.id;
+            const isSelected = m.id === meeting.id;
             const isMCompleted = isMeetingCompleted(m.id);
             return (
               <button
                 key={m.id}
-                type="button"
-                className={`meeting-ribbon-btn phase-${m.phaseId} ${isActive ? 'active' : ''} ${
-                  isMCompleted ? 'completed' : ''
+                className={`quick-meeting-btn phase-${m.phaseId} ${isSelected ? 'active' : ''} ${
+                  isMCompleted ? 'is-completed' : ''
                 }`}
                 onClick={() => onSelectMeeting(m.id)}
-                title={`Pertemuan ${m.weekNumber}: ${m.title}`}
+                title={`P${m.id}: ${m.title}`}
               >
-                <span className="ribbon-p-num">P{m.weekNumber}</span>
-                <span className="ribbon-short-title d-none d-sm-inline">
-                  {m.id === 1 && 'NumPy'}
-                  {m.id === 2 && 'Pandas'}
-                  {m.id === 3 && 'EDA & Viz'}
-                  {m.id === 4 && 'Regresi'}
-                  {m.id === 5 && 'Klasifikasi'}
-                  {m.id === 6 && 'Clustering'}
-                  {m.id === 7 && 'Neural Net'}
-                  {m.id === 8 && 'NLP Text'}
-                  {m.id === 9 && 'AI Capstone'}
+                <span className="p-num">P{m.id}</span>
+                <span className="p-label d-none d-lg-inline ms-1">
+                  {m.id === 1 && 'Ingestion & Wrangling'}
+                  {m.id === 2 && 'Preprocessing & Imputer'}
+                  {m.id === 3 && 'Statistical EDA'}
+                  {m.id === 4 && 'ML & Text Cleaning'}
+                  {m.id === 5 && 'BoW & TF-IDF'}
+                  {m.id === 6 && 'Naïve Bayes & Eval'}
+                  {m.id === 7 && 'Neural Net & Embedding'}
+                  {m.id === 8 && 'BERT, GPT & LLM'}
+                  {m.id === 9 && 'LoRA & Gradio Demo'}
                 </span>
                 {isMCompleted && <CheckCircle2 size={13} className="text-success ms-1 flex-shrink-0" />}
               </button>
@@ -142,36 +139,40 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
         {/* Action Toolbar */}
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top border-subtle">
           <div className="d-flex flex-wrap gap-2">
-            <button
-              className="btn-action-tool btn-tool-pdf"
-              onClick={() =>
-                onOpenResource({
-                  title: meeting.pdfResource.title,
-                  filename: meeting.pdfResource.filename,
-                  type: 'pdf',
-                  fileSize: meeting.pdfResource.fileSize,
-                })
-              }
-              title="Download Slide Presentasi PDF"
-            >
-              <FileText size={16} className="text-danger" />
-              <span>Download Slide (PDF)</span>
-            </button>
+            {meeting.pdfResource && (
+              <button
+                className="btn-action-tool btn-tool-pdf"
+                onClick={() =>
+                  onOpenResource({
+                    title: meeting.pdfResource!.title,
+                    filename: meeting.pdfResource!.filename,
+                    type: 'pdf',
+                    fileSize: meeting.pdfResource!.fileSize,
+                  })
+                }
+                title="Download Slide Presentasi PDF"
+              >
+                <FileText size={16} className="text-danger" />
+                <span>Download Slide (PDF)</span>
+              </button>
+            )}
 
-            <button
-              className="btn-action-tool btn-tool-code"
-              onClick={() =>
-                onOpenResource({
-                  title: meeting.codeResource.title,
-                  filename: meeting.codeResource.filename,
-                  type: 'code',
-                })
-              }
-              title="Download Starter Code / Buka di Google Colab"
-            >
-              <Code2 size={16} className="text-info" />
-              <span>Starter Code (.ipynb)</span>
-            </button>
+            {meeting.codeResource && (
+              <button
+                className="btn-action-tool btn-tool-code"
+                onClick={() =>
+                  onOpenResource({
+                    title: meeting.codeResource!.title,
+                    filename: meeting.codeResource!.filename,
+                    type: 'code',
+                  })
+                }
+                title="Download Starter Code / Buka di Google Colab"
+              >
+                <Code2 size={16} className="text-info" />
+                <span>Starter Code (.ipynb)</span>
+              </button>
+            )}
           </div>
 
           {/* Mark as Completed Button */}
@@ -195,131 +196,78 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
       </header>
 
       {/* Key Topics Bar */}
-      <div className="p-3 rounded-3 mb-4 bg-glass border border-subtle">
-        <div className="d-flex flex-wrap align-items-center gap-2">
-          <span className="text-xs fw-bold text-accent text-uppercase me-2">Topik Kunci:</span>
-          {meeting.keyTopics.map((topic, idx) => (
-            <span key={idx} className="topic-chip">
-              {topic}
-            </span>
+      {meeting.keyTopics && meeting.keyTopics.length > 0 && (
+        <div className="p-3 rounded-3 mb-4 bg-glass border border-subtle">
+          <div className="d-flex flex-wrap align-items-center gap-2">
+            <span className="text-xs fw-bold text-accent text-uppercase me-2">Topik Kunci:</span>
+            {meeting.keyTopics.map((topic, idx) => (
+              <span key={idx} className="topic-chip">
+                {topic}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Overview Lead-in */}
+      {meeting.overview && (
+        <div className="overview-card py-4 mb-4 border-bottom border-subtle">
+          <div className="d-flex align-items-center gap-2 mb-2 text-accent fw-bold">
+            <BookOpen size={18} />
+            <span>Pengantar & Tujuan Pembelajaran</span>
+          </div>
+          <p className="mb-0 text-secondary lh-lg">{meeting.overview}</p>
+        </div>
+      )}
+
+      {/* Materi Pembelajaran & Cuplikan Code Praktik */}
+      {meeting.sections.length === 0 ? (
+        <div className="empty-materi-box text-center p-5 rounded-4 border border-subtle my-5">
+          <div className="empty-materi-icon mb-3 mx-auto">
+            <Code2 size={32} className="text-accent" />
+          </div>
+          <span className="badge-upcoming mb-2">Akan Diperbarui Berkala</span>
+          <h2 className="empty-materi-title fw-bold text-white mb-2">
+            Materi & Cuplikan Kode Belum Tersedia
+          </h2>
+          <p className="empty-materi-desc text-secondary mx-auto mb-0">
+            Materi pembelajaran dan cuplikan kode praktik untuk laptop peserta pada pertemuan ini sedang disiapkan dan akan diunggah secara bertahap menjelang jadwal sesi pelatihan.
+          </p>
+        </div>
+      ) : (
+        <div className="sections-container mb-5">
+          {meeting.sections.map((section) => (
+            <section key={section.step} className="meeting-step-section py-5 border-bottom border-subtle">
+              {/* Step Header */}
+              <div className="d-flex align-items-center gap-3 mb-3">
+                <span className="step-badge">Bagian {section.step}</span>
+                <h2 className="step-title fw-bold mb-0 text-white">{section.title}</h2>
+              </div>
+
+              {/* Penjelasan Materi */}
+              <p className="step-description text-secondary mb-4">{section.description}</p>
+
+              {/* Cuplikan Code Praktik Peserta */}
+              {section.codeSnippet && (
+                <div className="practice-code-wrapper mt-3">
+                  <div className="d-flex align-items-center justify-content-between mb-2">
+                    <span className="text-xs fw-bold text-accent text-uppercase">
+                      💻 Cuplikan Kode Praktik (Jalankan di Laptop Kamu)
+                    </span>
+                  </div>
+                  <CodeBlock
+                    language={section.codeSnippet.language}
+                    filename={section.codeSnippet.filename}
+                    code={section.codeSnippet.code}
+                    output={section.codeSnippet.output}
+                    explanation={section.codeSnippet.explanation}
+                  />
+                </div>
+              )}
+            </section>
           ))}
         </div>
-      </div>
-
-      {/* Overview Card */}
-      <div className="overview-card p-4 rounded-4 mb-5 border border-subtle">
-        <div className="d-flex align-items-center gap-2 mb-2 text-accent fw-bold">
-          <BookOpen size={18} />
-          <span>Pengantar & Tujuan Pembelajaran</span>
-        </div>
-        <p className="mb-0 text-secondary lh-lg">{meeting.overview}</p>
-      </div>
-
-      {/* Sections List */}
-      <div className="sections-container mb-5">
-        {meeting.sections.map((section) => (
-          <section key={section.step} className="meeting-step-section p-4 p-md-5 rounded-4 mb-4 border border-subtle">
-            {/* Step Header */}
-            <div className="d-flex align-items-center gap-3 mb-3">
-              <span className="step-badge">Tahap {section.step}</span>
-              <h2 className="step-title fw-bold mb-0 text-white">{section.title}</h2>
-            </div>
-
-            <p className="step-description text-secondary mb-4">{section.description}</p>
-
-            {/* Key Bullet Points */}
-            {section.keyPoints && section.keyPoints.length > 0 && (
-              <div className="key-points-box p-3 rounded-3 mb-4">
-                <h6 className="fw-bold text-accent text-sm mb-2">Poin Penting Konsep:</h6>
-                <ul className="mb-0 ps-3 text-secondary text-sm">
-                  {section.keyPoints.map((pt, i) => (
-                    <li key={i} className="mb-1">
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Code Snippet */}
-            {section.codeSnippet && (
-              <CodeBlock
-                language={section.codeSnippet.language}
-                filename={section.codeSnippet.filename}
-                code={section.codeSnippet.code}
-                output={section.codeSnippet.output}
-                explanation={section.codeSnippet.explanation}
-              />
-            )}
-
-            {/* Alert Box */}
-            {section.alertBox && (
-              <div className={`alert-box alert-${section.alertBox.type} p-3 rounded-3 mt-4`}>
-                <div className="d-flex gap-2">
-                  {section.alertBox.type === 'tip' && <Lightbulb size={18} className="text-warning flex-shrink-0 mt-1" />}
-                  {section.alertBox.type === 'warning' && <AlertTriangle size={18} className="text-danger flex-shrink-0 mt-1" />}
-                  {section.alertBox.type === 'note' && <Info size={18} className="text-info flex-shrink-0 mt-1" />}
-                  <div>
-                    <h6 className="fw-bold mb-1 text-sm">{section.alertBox.title}</h6>
-                    <p className="mb-0 text-secondary text-sm">{section.alertBox.message}</p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </section>
-        ))}
-      </div>
-
-      {/* Interactive Quiz Checkpoint */}
-      {meeting.quiz && <QuizCheckpoint quiz={meeting.quiz} weekNumber={meeting.weekNumber} />}
-
-      {/* Case Study / Tugas Praktikum Card */}
-      <section className="case-study-card p-4 p-md-5 rounded-4 mb-5 border border-primary-subtle shadow-lg">
-        <div className="d-flex align-items-center gap-2 mb-3">
-          <Award size={24} className="text-accent" />
-          <h3 className="case-study-title fw-bold text-white mb-0">{meeting.caseStudy.title}</h3>
-        </div>
-
-        <p className="case-study-desc text-secondary mb-4">{meeting.caseStudy.description}</p>
-
-        {meeting.caseStudy.datasetInfo && (
-          <div className="dataset-info-box p-3 rounded-3 mb-4">
-            <h6 className="fw-bold text-sm text-info mb-1">Informasi Dataset:</h6>
-            <p className="mb-0 text-xs text-secondary">{meeting.caseStudy.datasetInfo}</p>
-          </div>
-        )}
-
-        <div className="instructions-container p-4 rounded-3 mb-4">
-          <h5 className="fw-bold text-white text-sm mb-3">Instruksi Pengerjaan Praktikum:</h5>
-          <ol className="mb-0 ps-3 text-secondary text-sm">
-            {meeting.caseStudy.instructions.map((inst, i) => (
-              <li key={i} className="mb-2">
-                {inst}
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div className="expected-output-box p-3 rounded-3 mb-3">
-          <span className="fw-bold text-xs text-accent text-uppercase">Hasil Luaran yang Diharapkan:</span>
-          <p className="mb-0 text-secondary text-sm mt-1">{meeting.caseStudy.expectedOutput}</p>
-        </div>
-
-        {meeting.caseStudy.hints && meeting.caseStudy.hints.length > 0 && (
-          <details className="case-hints-details p-3 rounded-3">
-            <summary className="fw-semibold text-sm cursor-pointer text-accent">
-              💡 Petunjuk & Kode Bantuan (Klik untuk Melihat)
-            </summary>
-            <ul className="mt-2 mb-0 ps-3 text-secondary text-xs">
-              {meeting.caseStudy.hints.map((hint, i) => (
-                <li key={i} className="mb-1">
-                  {hint}
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-      </section>
+      )}
 
       {/* Bottom Prev / Next Navigation Bar */}
       <nav className="meeting-bottom-nav d-flex justify-content-between align-items-center p-3 rounded-4 bg-glass border border-subtle mb-5">

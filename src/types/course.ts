@@ -59,22 +59,22 @@ export interface Meeting {
   subtitle: string;
   duration: string;
   level: 'Pemula' | 'Menengah' | 'Lanjutan';
-  pdfResource: {
+  pdfResource?: {
     title: string;
     filename: string;
     fileSize: string;
     downloadUrl: string;
   };
-  codeResource: {
+  codeResource?: {
     title: string;
     filename: string;
     type: 'ipynb' | 'zip' | 'github';
     url: string;
   };
   keyTopics: string[];
-  overview: string;
+  overview?: string;
   sections: Section[];
-  caseStudy: StudyCase;
+  caseStudy?: StudyCase;
   quiz?: QuizQuestion;
 }
 

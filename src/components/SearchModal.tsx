@@ -37,8 +37,9 @@ export function SearchModal({ isOpen, onClose, onSelectMeeting }: SearchModalPro
       ) {
         matches.push({ meeting: m, matchedIn: 'Materi / Kode Program' });
       } else if (
-        m.caseStudy.title.toLowerCase().includes(q) ||
-        m.caseStudy.description.toLowerCase().includes(q)
+        m.caseStudy &&
+        (m.caseStudy.title.toLowerCase().includes(q) ||
+          m.caseStudy.description.toLowerCase().includes(q))
       ) {
         matches.push({ meeting: m, matchedIn: 'Studi Kasus' });
       }

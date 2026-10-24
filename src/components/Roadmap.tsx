@@ -96,7 +96,7 @@ export function Roadmap({
                   </div>
 
                   {/* Title & Subtitle */}
-                  <h4 className="meeting-title fw-bold mb-2">{meeting.title}</h4>
+                  <h3 className="meeting-title fw-bold mb-2">{meeting.title}</h3>
                   <p className="meeting-subtitle text-secondary text-sm mb-3 flex-grow-1">
                     {meeting.subtitle}
                   </p>
@@ -141,10 +141,10 @@ export function Roadmap({
         <div className="matrix-table-card rounded-4 p-4 shadow-lg border border-subtle">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
             <div>
-              <h4 className="fw-bold text-white mb-1">
+              <h3 className="fw-bold text-white mb-1">
                 <Map size={20} className="me-2 text-accent" />
                 Matriks Komparasi 3 Fase Kurikulum
-              </h4>
+              </h3>
               <p className="text-secondary text-sm mb-0">
                 Peta kurikulum komparatif agar mahasiswa memahami kesinambungan antara Data, Machine Learning, dan AI.
               </p>
@@ -172,46 +172,46 @@ export function Roadmap({
                 <tr>
                   <td className="td-week fw-bold">Sesi 1 (P1, P4, P7)</td>
                   <td onClick={() => onSelectMeeting(1)} className="td-clickable">
-                    <strong className="text-primary-text">P1: Setup & NumPy</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Array multidimensi, vektorisasi, dan statistik deskriptif.</p>
+                    <strong className="text-primary-text">P1: Data Ingestion & Wrangling</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">Scraping (BeautifulSoup), SQL Query, dan Pandas Ingestion.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(4)} className="td-clickable">
-                    <strong className="text-primary-text">P4: Linear Regression</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Train-test split, evaluasi MAE/RMSE, dan R² score.</p>
+                    <strong className="text-primary-text">P4: ML Fundamentals & NLP Basic</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">Konsep ML, Pipeline ML, Text Cleaning, dan Tokenization.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(7)} className="td-clickable">
-                    <strong className="text-primary-text">P7: Neural Networks (MLP)</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Neuron buatan, ReLU/Sigmoid, dan klasifikasi citra digit.</p>
+                    <strong className="text-primary-text">P7: Deep Learning & Word Embedding</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">Neural Network, keterbatasan BoW, dan Word Embedding.</p>
                   </td>
                 </tr>
                 <tr>
                   <td className="td-week fw-bold">Sesi 2 (P2, P5, P8)</td>
                   <td onClick={() => onSelectMeeting(2)} className="td-clickable">
-                    <strong className="text-primary-text">P2: Pandas Wrangling</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Handling missing values, drop duplikat, dan feature engineering.</p>
+                    <strong className="text-primary-text">P2: Preprocessing & Feature Eng.</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">Penanganan Outlier IQR, KNN Imputer, Scaling & Encoding.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(5)} className="td-clickable">
-                    <strong className="text-primary-text">P5: Klasifikasi (Random Forest)</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Decision Tree, Confusion Matrix, Precision, Recall, & F1.</p>
+                    <strong className="text-primary-text">P5: Feature Engineering (BoW & TF-IDF)</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">Representasi teks ke numerik (Bag of Words & TF-IDF).</p>
                   </td>
                   <td onClick={() => onSelectMeeting(8)} className="td-clickable">
-                    <strong className="text-primary-text">P8: NLP & Text Mining</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Text preprocessing, TF-IDF vectorizer, dan analisis sentimen.</p>
+                    <strong className="text-primary-text">P8: Transformer, BERT, GPT & LLM</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">Self-Attention, arsitektur BERT/GPT, dan inferensi HuggingFace.</p>
                   </td>
                 </tr>
                 <tr>
                   <td className="td-week fw-bold">Sesi 3 (P3, P6, P9)</td>
                   <td onClick={() => onSelectMeeting(3)} className="td-clickable">
-                    <strong className="text-primary-text">P3: EDA & Visualisasi</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Matplotlib, Seaborn, outlier boxplot, dan heatmap korelasi.</p>
+                    <strong className="text-primary-text">P3: Statistical EDA & Wrap-up</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">Univariate, Bivariate, Multivariate, dan Master Pipeline.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(6)} className="td-clickable">
-                    <strong className="text-primary-text">P6: K-Means Clustering</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Elbow method, Silhouette score, PCA, dan segmentasi pelanggan.</p>
+                    <strong className="text-primary-text">P6: Naïve Bayes & Evaluation</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">Training Naïve Bayes, Confusion Matrix, Precision, Recall, & F1.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(9)} className="td-clickable">
-                    <strong className="text-primary-text">P9: LLM & Web Capstone</strong>
-                    <p className="text-secondary text-xs mb-0 mt-1">Joblib export model, LLM API, dan deploy web app ke Vercel.</p>
+                    <strong className="text-primary-text">P9: Fine-Tuning LoRA & Gradio Demo</strong>
+                    <p className="text-secondary text-xs mb-0 mt-1">QLoRA 4-bit, HuggingFace fine-tuning, dan web demo Gradio.</p>
                   </td>
                 </tr>
               </tbody>

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Figtree, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ProgressProvider } from '@/context/ProgressContext';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const figtree = Figtree({
   variable: '--font-sans',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
@@ -49,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`} data-theme="dark">
+    <html lang="id" className={`${figtree.variable} ${jetbrainsMono.variable}`} data-theme="dark">
       <head>
         <meta name="theme-color" content="#0a0f1d" />
       </head>

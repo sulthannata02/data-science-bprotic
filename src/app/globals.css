@@ -94,6 +94,9 @@ html {
   color: var(--text-primary);
   background-color: var(--bg-primary);
   -webkit-font-smoothing: antialiased;
+  max-width: 100vw;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -102,6 +105,8 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
   position: relative;
   /* Sci-fi Industrial Grid Flooring */
   background-image: 
@@ -110,6 +115,13 @@ body {
     radial-gradient(ellipse 1200px 700px at 50% 0%, rgba(0, 240, 255, 0.14) 0%, transparent 80%);
   background-size: 40px 40px, 40px 40px, 100% 100%;
   background-position: center top;
+}
+
+.main-layout {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+  position: relative;
 }
 
 /* Hologram CRT / Scanline Screen Overlay */
@@ -1351,6 +1363,15 @@ code, pre, kbd, .font-monospace {
 
 .table-responsive {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  display: block;
+}
+
+.table-custom {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
 }
 
 /* ==========================================================================
@@ -1394,10 +1415,11 @@ code, pre, kbd, .font-monospace {
   box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
   padding: 6px;
   list-style: none;
-  min-width: 320px;
-  max-width: 440px;
+  min-width: 240px;
+  max-width: min(440px, calc(100vw - 2.5rem));
   max-height: 380px;
   overflow-y: auto;
+  z-index: 100;
   z-index: 1050;
   animation: fadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1822,6 +1844,9 @@ code, pre, kbd, .font-monospace {
 .code-container {
   padding: 18px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  display: block;
 }
 
 .code-pre {
@@ -1829,6 +1854,8 @@ code, pre, kbd, .font-monospace {
   font-size: 0.9rem;
   line-height: 1.65;
   color: #e0f7fa;
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 /* Code Table & Line Gutter */
@@ -1837,6 +1864,8 @@ code, pre, kbd, .font-monospace {
   font-family: var(--font-mono), 'JetBrains Mono', monospace;
   font-size: 0.88rem;
   line-height: 1.7;
+  width: max-content;
+  min-width: 100%;
 }
 
 .code-line-row {
@@ -2269,4 +2298,357 @@ code, pre, kbd, .font-monospace {
   color: #000000;
   box-shadow: 0 0 15px #00f0ff;
   transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   COMPREHENSIVE MOBILE & RESPONSIVE ARCHITECTURE
+   Zero Horizontal Overflow, Fluid Scaling, Touch-Friendly Ergonomics
+   ========================================================================== */
+
+.min-w-0 {
+  min-width: 0 !important;
+}
+
+/* Tablet & Phablet Breakpoint (<= 768px) */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 100px 0 50px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+
+  .meeting-main-title {
+    font-size: clamp(1.4rem, 4.5vw, 2.2rem);
+  }
+
+  .meeting-lead {
+    font-size: 0.95rem;
+  }
+
+  .step-title {
+    font-size: clamp(1.15rem, 4vw, 1.45rem);
+  }
+
+  .meeting-card {
+    padding: 1.25rem;
+  }
+
+  .hero-pillars {
+    gap: 1rem;
+  }
+
+  .matrix-table-card {
+    padding: 1.25rem;
+  }
+
+  .custom-dropdown-menu {
+    min-width: 250px;
+    max-width: calc(100vw - 2.5rem);
+  }
+
+  .modal-container, .search-modal-container {
+    max-width: calc(100vw - 2rem);
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+}
+
+/* Standard Mobile Breakpoint (<= 576px) */
+@media (max-width: 576px) {
+  /* Prevent horizontal blowout */
+  html, body, .main-layout {
+    max-width: 100vw;
+    overflow-x: hidden !important;
+    width: 100%;
+  }
+
+  /* Compact Fluid Container Padding */
+  .container, .container-fluid {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .row {
+    margin-left: -0.45rem;
+    margin-right: -0.45rem;
+  }
+
+  .row > * {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  /* Compact Navbar */
+  .navbar-inner {
+    height: 60px;
+  }
+
+  .brand-logo-img {
+    height: 32px;
+  }
+
+  .brand-title {
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-btn-icon {
+    height: 36px;
+    min-width: 36px;
+    padding: 0 8px;
+  }
+
+  .nav-btn-search {
+    padding: 0 8px;
+  }
+
+  /* Compact Hero Section */
+  .hero-section {
+    padding: 85px 0 35px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.45rem, 6.5vw, 2.1rem);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge {
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    max-width: 100%;
+  }
+
+  .btn-hero-primary, .btn-hero-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 18px;
+    font-size: 0.82rem;
+    min-height: 44px;
+  }
+
+  /* Hologram Core Mobile Scale */
+  .holo-core-panel {
+    padding: 0.85rem;
+    margin: 0;
+    width: 100%;
+  }
+
+  .holo-telemetry-header {
+    padding-bottom: 6px;
+  }
+
+  .holo-label {
+    font-size: 0.68rem;
+  }
+
+  .holo-status-text {
+    font-size: 0.68rem;
+  }
+
+  .holo-sphere-wrapper {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+  }
+
+  .holo-plasma-orb {
+    width: 64px;
+    height: 64px;
+  }
+
+  .holo-ticker {
+    font-size: 0.68rem;
+    gap: 0.35rem;
+  }
+
+  .holo-tech-code {
+    word-break: break-all;
+  }
+
+  /* Roadmap Cards & Filter */
+  .roadmap-section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .filter-chip {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+    flex-grow: 1;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .meeting-card {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .meeting-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .btn-open-meeting {
+    width: 100%;
+    justify-content: center;
+    min-height: 40px;
+  }
+
+  /* Meeting Viewer Header & Tools */
+  .meeting-viewer-header {
+    padding: 1rem;
+  }
+
+  .meeting-main-title {
+    font-size: clamp(1.25rem, 5vw, 1.8rem);
+    line-height: 1.25;
+  }
+
+  .btn-action-tool {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+    font-size: 0.82rem;
+  }
+
+  .btn-toggle-complete {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+    font-size: 0.85rem;
+  }
+
+  /* Quick Jump Ribbon */
+  .quick-jump-ribbon {
+    gap: 5px;
+    padding-bottom: 6px;
+  }
+
+  .quick-meeting-btn {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  /* Code Block Mobile Optimizations */
+  .code-block-wrapper {
+    margin: 1rem 0;
+  }
+
+  .code-header {
+    padding: 8px 10px;
+  }
+
+  .code-filename {
+    max-width: 130px;
+    font-size: 0.72rem;
+  }
+
+  .code-container {
+    padding: 10px;
+  }
+
+  .code-pre {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .code-line-number {
+    width: 28px;
+    padding-right: 6px;
+    font-size: 0.68rem;
+  }
+
+  .code-line-content {
+    padding-left: 6px;
+  }
+
+  .code-output-container {
+    padding: 8px 10px;
+  }
+
+  .output-pre {
+    font-size: 0.72rem;
+  }
+
+  /* Prev / Next Bottom Nav */
+  .meeting-bottom-nav {
+    padding: 0.85rem;
+  }
+
+  .btn-nav-prev, .btn-nav-next {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    min-height: 40px;
+  }
+
+  /* Matrix Comparison Table */
+  .table-custom th, .table-custom td {
+    padding: 10px 12px;
+  }
+
+  /* Search & Resource Modals */
+  .modal-backdrop {
+    padding: 0.5rem;
+  }
+
+  .modal-container, .search-modal-container {
+    max-width: 100%;
+    padding: 1rem;
+    margin: 0;
+    max-height: 92vh;
+  }
+
+  /* Celebration Toast */
+  .celebration-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    max-width: none;
+    width: auto;
+  }
+}
+
+/* Ultra-Compact Screens (<= 380px, e.g. iPhone SE 1st gen, Galaxy Fold cover) */
+@media (max-width: 380px) {
+  .brand-title {
+    font-size: 0.75rem;
+    max-width: 110px;
+  }
+
+  .holo-sphere-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .holo-plasma-orb {
+    width: 52px;
+    height: 52px;
+  }
+
+  .code-filename {
+    max-width: 100px;
+  }
 }

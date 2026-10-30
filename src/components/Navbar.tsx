@@ -50,23 +50,23 @@ export function Navbar({
         <div className="container-fluid px-3 px-lg-4">
           <div className="navbar-inner d-flex align-items-center justify-content-between">
             {/* Brand Logo & Title */}
-            <a href="#hero" className="navbar-brand d-flex align-items-center text-decoration-none">
+            <a href="#hero" className="navbar-brand d-flex align-items-center text-decoration-none flex-shrink-1 min-w-0">
               <img
                 src="/logo.jpeg"
                 alt="BPROTIC Logo"
-                className="brand-logo-img shadow-sm me-2"
+                className="brand-logo-img shadow-sm me-2 flex-shrink-0"
               />
-              <div className="d-flex flex-column brand-text-group">
-                <div className="d-flex align-items-center gap-2">
-                  <span className="brand-title">BPROTIC COURSE</span>
-                  <span className="brand-track-tag">DATA SCIENCE</span>
+              <div className="d-flex flex-column brand-text-group min-w-0">
+                <div className="d-flex align-items-center gap-1 gap-sm-2">
+                  <span className="brand-title text-truncate">BPROTIC COURSE</span>
+                  <span className="brand-track-tag d-none d-sm-inline-block">DATA SCIENCE</span>
                 </div>
-                <span className="brand-subtitle">Kurikulum Resmi 2026</span>
+                <span className="brand-subtitle d-none d-xs-block d-sm-block">Kurikulum Resmi 2026</span>
               </div>
             </a>
 
             {/* Right Side Unified Controls */}
-            <div className="d-flex align-items-center gap-2 gap-lg-3">
+            <div className="d-flex align-items-center gap-1 gap-sm-2 gap-lg-3 flex-shrink-0">
               {/* Desktop Nav Link: Roadmap */}
               <button
                 type="button"

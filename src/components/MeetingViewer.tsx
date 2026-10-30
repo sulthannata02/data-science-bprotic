@@ -128,9 +128,9 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
       </div>
 
       {/* Header Banner */}
-      <header className="meeting-viewer-header p-4 p-md-5 rounded-4 mb-4 border border-subtle">
+      <header className="meeting-viewer-header p-3 p-sm-4 p-md-5 rounded-4 mb-4 border border-subtle">
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div className="d-flex align-items-center gap-2">
+          <div className="d-flex flex-wrap align-items-center gap-2">
             <span className={`phase-badge-pill phase-${meeting.phaseId}`}>
               Fase {meeting.phaseId.toUpperCase()} • Sesi {meeting.phaseMeetingNumber}/3
             </span>
@@ -151,11 +151,11 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
         <p className="meeting-lead text-secondary mb-4">{meeting.subtitle}</p>
 
         {/* Action Toolbar */}
-        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top border-subtle">
+        <div className="d-flex flex-column flex-sm-row flex-wrap align-items-stretch align-items-sm-center justify-content-between gap-3 pt-3 border-top border-subtle">
           <div className="d-flex flex-wrap gap-2">
             {meeting.pdfResource && (
               <button
-                className="btn-action-tool btn-tool-pdf"
+                className="btn-action-tool btn-tool-pdf flex-grow-1 flex-sm-grow-0 justify-content-center"
                 onClick={() =>
                   onOpenResource({
                     title: meeting.pdfResource!.title,
@@ -167,14 +167,14 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
                 }
                 title="Download Slide Presentasi PDF"
               >
-                <FileText size={16} className="text-danger" />
+                <FileText size={16} className="text-danger flex-shrink-0" />
                 <span>Download Slide (PDF)</span>
               </button>
             )}
 
             {meeting.codeResource && (
               <button
-                className="btn-action-tool btn-tool-code"
+                className="btn-action-tool btn-tool-code flex-grow-1 flex-sm-grow-0 justify-content-center"
                 onClick={() =>
                   onOpenResource({
                     title: meeting.codeResource!.title,
@@ -184,7 +184,7 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
                 }
                 title="Download Starter Code / Buka di Google Colab"
               >
-                <Code2 size={16} className="text-info" />
+                <Code2 size={16} className="text-info flex-shrink-0" />
                 <span>Starter Code (.ipynb)</span>
               </button>
             )}
@@ -193,10 +193,10 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
               <a
                 href="/materials/dataset/data_nasabah_kredit.csv"
                 download="data_nasabah_kredit.csv"
-                className="btn-action-tool btn-tool-dataset"
+                className="btn-action-tool btn-tool-dataset flex-grow-1 flex-sm-grow-0 justify-content-center"
                 title="Download Dataset Mentah (data_nasabah_kredit.csv)"
               >
-                <Database size={16} className="text-warning" />
+                <Database size={16} className="text-warning flex-shrink-0" />
                 <span>Dataset Nasabah (.csv)</span>
               </a>
             )}
@@ -204,17 +204,17 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
 
           {/* Mark as Completed Button */}
           <button
-            className={`btn-toggle-complete ${isDone ? 'completed' : ''}`}
+            className={`btn-toggle-complete flex-grow-1 flex-sm-grow-0 justify-content-center ${isDone ? 'completed' : ''}`}
             onClick={() => toggleMeetingCompletion(meeting.id)}
           >
             {isDone ? (
               <>
-                <CheckCircle2 size={18} className="text-success" />
+                <CheckCircle2 size={18} className="text-success flex-shrink-0" />
                 <span>Pertemuan Ini Selesai</span>
               </>
             ) : (
               <>
-                <CheckCircle size={18} />
+                <CheckCircle size={18} className="flex-shrink-0" />
                 <span>Tandai Selesai</span>
               </>
             )}
@@ -266,8 +266,8 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
           {meeting.sections.map((section) => (
             <section key={section.step} className="meeting-step-section py-5 border-bottom border-subtle">
               {/* Step Header */}
-              <div className="d-flex align-items-center gap-3 mb-3">
-                <span className="step-badge">Bagian {section.step}</span>
+              <div className="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-3">
+                <span className="step-badge flex-shrink-0">Bagian {section.step}</span>
                 <h2 className="step-title fw-bold mb-0">{section.title}</h2>
               </div>
 
@@ -332,40 +332,49 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
       )}
 
       {/* Bottom Prev / Next Navigation Bar */}
-      <nav className="meeting-bottom-nav d-flex justify-content-between align-items-center p-3 rounded-4 bg-glass border border-subtle mb-5">
-        {prevMeetingId ? (
-          <button
-            className="btn-nav-prev"
-            onClick={() => {
-              onSelectMeeting(prevMeetingId);
-              window.scrollTo({ top: 380, behavior: 'smooth' });
-            }}
-          >
-            <ArrowLeft size={16} className="me-2" />
-            <span>Pertemuan {prevMeetingId}</span>
-          </button>
-        ) : (
-          <div />
-        )}
+      <nav className="meeting-bottom-nav p-3 rounded-4 bg-glass border border-subtle mb-5">
+        <div className="d-flex justify-content-between align-items-center gap-2">
+          {prevMeetingId ? (
+            <button
+              className="btn-nav-prev flex-grow-1 flex-sm-grow-0"
+              onClick={() => {
+                onSelectMeeting(prevMeetingId);
+                window.scrollTo({ top: 380, behavior: 'smooth' });
+              }}
+            >
+              <ArrowLeft size={16} className="me-1 me-sm-2" />
+              <span className="d-none d-sm-inline">Pertemuan </span>
+              <span>P{prevMeetingId}</span>
+            </button>
+          ) : (
+            <div className="flex-grow-1 flex-sm-grow-0" />
+          )}
 
-        <a href="#roadmap" className="btn-nav-roadmap text-secondary text-sm text-decoration-none">
-          Peta Roadmap 9 Pertemuan
-        </a>
+          <a href="#roadmap" className="btn-nav-roadmap text-secondary text-sm text-decoration-none d-none d-md-inline-block">
+            Peta Roadmap 9 Pertemuan
+          </a>
 
-        {nextMeetingId ? (
-          <button
-            className="btn-nav-next"
-            onClick={() => {
-              onSelectMeeting(nextMeetingId);
-              window.scrollTo({ top: 380, behavior: 'smooth' });
-            }}
-          >
-            <span>Pertemuan {nextMeetingId}</span>
-            <ArrowRight size={16} className="ms-2" />
-          </button>
-        ) : (
-          <div />
-        )}
+          {nextMeetingId ? (
+            <button
+              className="btn-nav-next flex-grow-1 flex-sm-grow-0 justify-content-end"
+              onClick={() => {
+                onSelectMeeting(nextMeetingId);
+                window.scrollTo({ top: 380, behavior: 'smooth' });
+              }}
+            >
+              <span className="d-none d-sm-inline">Pertemuan </span>
+              <span>P{nextMeetingId}</span>
+              <ArrowRight size={16} className="ms-1 ms-sm-2" />
+            </button>
+          ) : (
+            <div className="flex-grow-1 flex-sm-grow-0" />
+          )}
+        </div>
+        <div className="text-center mt-3 pt-2 border-top border-subtle d-md-none">
+          <a href="#roadmap" className="btn-nav-roadmap text-secondary text-xs text-decoration-none">
+            Lihat Peta Roadmap 9 Pertemuan →
+          </a>
+        </div>
       </nav>
     </article>
   );

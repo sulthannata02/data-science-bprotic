@@ -23,10 +23,13 @@ export function Hero({ onStartLearning, onExploreRoadmap, onOpenSearch }: HeroPr
 
       <div className="container position-relative z-1 px-3 px-lg-4">
         {/* Hologram System Badge */}
-        <div className="d-inline-flex align-items-center gap-2 hero-badge mb-3">
-          <span className="holo-badge-dot"></span>
-          <span className="font-monospace text-xs tracking-wider">
+        <div className="d-inline-flex align-items-center gap-2 hero-badge mb-3 text-start text-sm-center">
+          <span className="holo-badge-dot flex-shrink-0"></span>
+          <span className="font-monospace text-xs tracking-wider d-none d-sm-inline">
             [ HOLO_INTERFACE :: BPROTIC DATA SCIENCE 2026 // 3 PHASES • 9 SECTORS ]
+          </span>
+          <span className="font-monospace text-xs tracking-wider d-inline d-sm-none">
+            [ HOLO_INTERFACE :: BPROTIC DS 2026 ]
           </span>
         </div>
 
@@ -71,7 +74,7 @@ export function Hero({ onStartLearning, onExploreRoadmap, onOpenSearch }: HeroPr
         )}
 
         {/* Action Buttons */}
-        <div className="d-flex flex-wrap justify-content-center gap-3 mb-5">
+        <div className="d-flex flex-column flex-sm-row flex-wrap justify-content-center align-items-stretch align-items-sm-center gap-3 mb-5 hero-cta-group">
           <button className="btn-hero-primary" onClick={onStartLearning}>
             <Zap size={18} className="me-2" />
             <span>INISIASI PEMBELAJARAN</span>

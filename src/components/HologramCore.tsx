@@ -208,10 +208,10 @@ export function HologramCore() {
       </div>
 
       {/* Bottom Holo Ticker Bar */}
-      <div className="d-flex flex-wrap justify-content-between align-items-center pt-3 mt-3 border-top border-subtle text-xs holo-ticker">
-        <span className="holo-tech-code">COORDINATES: UBP_KARAWANG // 107.31°E 6.30°S</span>
-        <span className="holo-tech-code">RUNTIME: CLIENT_SIDE // ZERO_DB_LATENCY</span>
-        <span className="holo-tap-hint">⚡ KLIK INTI UNTUK GELOMBANG PULSA</span>
+      <div className="d-flex flex-column flex-sm-row flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-3 border-top border-subtle text-xs holo-ticker text-center text-sm-start">
+        <span className="holo-tech-code">COORD: UBP_KARAWANG // 107.31°E 6.30°S</span>
+        <span className="holo-tech-code">RUNTIME: CLIENT_SIDE // ZERO_LATENCY</span>
+        <span className="holo-tap-hint">⚡ KLIK INTI UNTUK PULSA FX</span>
       </div>
     </div>
   );

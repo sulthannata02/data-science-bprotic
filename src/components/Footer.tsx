@@ -12,7 +12,7 @@ interface FooterProps {
 export function Footer({ onSelectMeeting, onSelectPhaseFilter }: FooterProps) {
   return (
     <footer className="site-footer border-top border-subtle py-5">
-      <div className="container px-4">
+      <div className="container px-3 px-lg-4">
         <div className="row g-4 justify-content-between mb-4">
           {/* Brand Info */}
           <div className="col-lg-5">
@@ -113,7 +113,7 @@ export function Footer({ onSelectMeeting, onSelectPhaseFilter }: FooterProps) {
           </div>
         </div>
 
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 border-top border-subtle text-secondary text-xs">
+        <div className="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 border-top border-subtle text-secondary text-xs text-center text-md-start gap-2">
           <p className="mb-2 mb-md-0">
             © 2026 BPROTIC - Badan Pengembangan Riset & Organisasi Teknologi Informasi Komputer. All rights reserved.
           </p>

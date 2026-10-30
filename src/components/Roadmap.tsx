@@ -138,7 +138,7 @@ export function Roadmap({
         </div>
 
         {/* Comparison Matrix Table (Fase 1 vs Fase 2 vs Fase 3) */}
-        <div className="matrix-table-card rounded-4 p-4 shadow-lg border border-subtle">
+        <div className="matrix-table-card rounded-4 p-3 p-sm-4 shadow-lg border border-subtle">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
             <div>
               <h3 className="fw-bold mb-1">

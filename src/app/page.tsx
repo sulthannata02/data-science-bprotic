@@ -109,7 +109,7 @@ export default function HomePage() {
       />
 
       {/* Main Content Area: Meeting Details */}
-      <section className="container py-5 px-3 px-lg-4">
+      <section className="container py-4 py-md-5 px-3 px-lg-4">
         <MeetingViewer
           meeting={currentMeeting}
           onSelectMeeting={handleSelectMeeting}

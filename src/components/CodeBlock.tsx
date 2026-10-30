@@ -108,24 +108,24 @@ export function CodeBlock({ language, filename, code, output, explanation }: Cod
       <span className="holo-corner holo-corner-br"></span>
 
       {/* Code Header Bar */}
-      <div className="code-header d-flex justify-content-between align-items-center">
-        <div className="d-flex align-items-center gap-3">
+      <div className="code-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div className="d-flex align-items-center gap-2 gap-sm-3 min-w-0">
           {/* Traffic Window Dots */}
-          <div className="terminal-dots d-flex gap-1">
+          <div className="terminal-dots d-flex gap-1 flex-shrink-0">
             <span className="dot dot-red"></span>
             <span className="dot dot-yellow"></span>
             <span className="dot dot-green"></span>
           </div>
 
-          <div className="d-flex align-items-center gap-2">
-            <FileCode size={15} className="text-accent" />
-            <span className="code-filename font-monospace">
+          <div className="d-flex align-items-center gap-1 gap-sm-2 min-w-0">
+            <FileCode size={15} className="text-accent flex-shrink-0" />
+            <span className="code-filename font-monospace text-truncate">
               {filename || `script.${language === 'python' ? 'py' : 'ts'}`}
             </span>
           </div>
         </div>
 
-        <div className="d-flex align-items-center gap-2">
+        <div className="d-flex align-items-center gap-2 flex-shrink-0">
           <span className="code-lang-badge">{language.toUpperCase()}</span>
           <button
             onClick={handleCopy}
@@ -136,12 +136,14 @@ export function CodeBlock({ language, filename, code, output, explanation }: Cod
             {copied ? (
               <>
                 <Check size={14} className="text-success" />
-                <span>TERSEDIA!</span>
+                <span className="d-none d-sm-inline">TERSEDIA!</span>
+                <span className="d-inline d-sm-none">OK</span>
               </>
             ) : (
               <>
                 <Copy size={14} />
-                <span>SALIN KODE</span>
+                <span className="d-none d-sm-inline">SALIN KODE</span>
+                <span className="d-inline d-sm-none">SALIN</span>
               </>
             )}
           </button>
@@ -177,14 +179,14 @@ export function CodeBlock({ language, filename, code, output, explanation }: Cod
       {/* Simulated Terminal / Output Area */}
       {output && (
         <div className="code-output-container">
-          <div className="output-header d-flex align-items-center justify-content-between mb-2">
-            <div className="d-flex align-items-center gap-2">
-              <Terminal size={14} className="text-accent" />
-              <span className="output-title font-monospace">
-                [ TERMINAL OUTPUT // JUPYTER CELL EXECUTION ]
+          <div className="output-header d-flex flex-wrap align-items-center justify-content-between gap-1 mb-2">
+            <div className="d-flex align-items-center gap-2 min-w-0">
+              <Terminal size={14} className="text-accent flex-shrink-0" />
+              <span className="output-title font-monospace text-truncate">
+                [ TERMINAL OUTPUT // CELL EXECUTION ]
               </span>
             </div>
-            <span className="text-xs font-monospace holo-cyan-bright">EXIT: 0 // OK</span>
+            <span className="text-xs font-monospace holo-cyan-bright flex-shrink-0">EXIT: 0 // OK</span>
           </div>
           <pre className="output-pre font-monospace">
             <code>{output.trim()}</code>

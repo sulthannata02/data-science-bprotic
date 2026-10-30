@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Meeting } from '@/types/course';
 import { meetingsData } from '@/data/courseData';
 import { CodeBlock } from '@/components/CodeBlock';
@@ -17,6 +17,9 @@ import {
   ArrowRight,
   Layers,
   ChevronDown,
+  Database,
+  Sparkles,
+  AlertTriangle,
 } from 'lucide-react';
 
 interface MeetingViewerProps {
@@ -27,12 +30,18 @@ interface MeetingViewerProps {
     filename: string;
     type: 'pdf' | 'code';
     fileSize?: string;
+    downloadUrl?: string;
   }) => void;
 }
 
 export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: MeetingViewerProps) {
   const { isMeetingCompleted, toggleMeetingCompletion } = useProgress();
   const isDone = isMeetingCompleted(meeting.id);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    setIsDropdownOpen(false);
+  }, [meeting.id]);
 
   const prevMeetingId = meeting.id > 1 ? meeting.id - 1 : null;
   const nextMeetingId = meeting.id < 9 ? meeting.id + 1 : null;
@@ -44,38 +53,43 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
           <div className="d-flex align-items-center gap-2">
             <Layers size={18} className="text-accent flex-shrink-0" />
-            <div className="dropdown w-100 w-md-auto">
+            <div className="custom-dropdown position-relative w-100 w-md-auto">
               <button
                 className="btn-dropdown-select d-flex align-items-center justify-content-between gap-3 text-start"
                 type="button"
                 id="dropdownMeetingSelect"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
+                onClick={() => setIsDropdownOpen((prev) => !prev)}
+                aria-expanded={isDropdownOpen}
               >
                 <span className="fw-semibold text-sm">
                   Pertemuan {meeting.weekNumber}: {meeting.title}
                 </span>
-                <ChevronDown size={16} className="text-secondary" />
+                <ChevronDown size={16} className={`text-secondary transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
-              <ul className="dropdown-menu dropdown-menu-dark shadow-lg border border-subtle" aria-labelledby="dropdownMeetingSelect">
-                {Object.values(meetingsData).map((m) => (
-                  <li key={m.id}>
-                    <button
-                      className={`dropdown-item d-flex align-items-center justify-content-between ${
-                        m.id === meeting.id ? 'active' : ''
-                      }`}
-                      onClick={() => onSelectMeeting(m.id)}
-                    >
-                      <span className="text-sm">
-                        P{m.weekNumber}: {m.title}
-                      </span>
-                      {isMeetingCompleted(m.id) && (
-                        <CheckCircle2 size={14} className="text-success ms-2" />
-                      )}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              {isDropdownOpen && (
+                <ul className="custom-dropdown-menu shadow-lg border border-subtle" aria-labelledby="dropdownMeetingSelect">
+                  {Object.values(meetingsData).map((m) => (
+                    <li key={m.id}>
+                      <button
+                        className={`custom-dropdown-item d-flex align-items-center justify-content-between ${
+                          m.id === meeting.id ? 'active' : ''
+                        }`}
+                        onClick={() => {
+                          onSelectMeeting(m.id);
+                          setIsDropdownOpen(false);
+                        }}
+                      >
+                        <span className="text-sm">
+                          P{m.weekNumber}: {m.title}
+                        </span>
+                        {isMeetingCompleted(m.id) && (
+                          <CheckCircle2 size={14} className="text-success ms-2" />
+                        )}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>
@@ -133,7 +147,7 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
           </div>
         </div>
 
-        <h1 className="meeting-main-title fw-extrabold text-white mb-3">{meeting.title}</h1>
+        <h1 className="meeting-main-title fw-extrabold mb-3">{meeting.title}</h1>
         <p className="meeting-lead text-secondary mb-4">{meeting.subtitle}</p>
 
         {/* Action Toolbar */}
@@ -148,6 +162,7 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
                     filename: meeting.pdfResource!.filename,
                     type: 'pdf',
                     fileSize: meeting.pdfResource!.fileSize,
+                    downloadUrl: meeting.pdfResource!.downloadUrl,
                   })
                 }
                 title="Download Slide Presentasi PDF"
@@ -172,6 +187,18 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
                 <Code2 size={16} className="text-info" />
                 <span>Starter Code (.ipynb)</span>
               </button>
+            )}
+
+            {meeting.id === 2 && (
+              <a
+                href="/materials/dataset/data_nasabah_kredit.csv"
+                download="data_nasabah_kredit.csv"
+                className="btn-action-tool btn-tool-dataset"
+                title="Download Dataset Mentah (data_nasabah_kredit.csv)"
+              >
+                <Database size={16} className="text-warning" />
+                <span>Dataset Nasabah (.csv)</span>
+              </a>
             )}
           </div>
 
@@ -227,7 +254,7 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
             <Code2 size={32} className="text-accent" />
           </div>
           <span className="badge-upcoming mb-2">Akan Diperbarui Berkala</span>
-          <h2 className="empty-materi-title fw-bold text-white mb-2">
+          <h2 className="empty-materi-title fw-bold mb-2">
             Materi & Cuplikan Kode Belum Tersedia
           </h2>
           <p className="empty-materi-desc text-secondary mx-auto mb-0">
@@ -241,11 +268,46 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
               {/* Step Header */}
               <div className="d-flex align-items-center gap-3 mb-3">
                 <span className="step-badge">Bagian {section.step}</span>
-                <h2 className="step-title fw-bold mb-0 text-white">{section.title}</h2>
+                <h2 className="step-title fw-bold mb-0">{section.title}</h2>
               </div>
 
               {/* Penjelasan Materi */}
               <p className="step-description text-secondary mb-4">{section.description}</p>
+
+              {/* Poin Kunci & Konsep Inti */}
+              {section.keyPoints && section.keyPoints.length > 0 && (
+                <div className="key-points-card p-3 p-md-4 rounded-3 mb-4">
+                  <div className="d-flex align-items-center gap-2 mb-2 text-xs fw-bold text-accent text-uppercase">
+                    <CheckCircle2 size={15} />
+                    <span>Poin Kunci & Konsep Utama</span>
+                  </div>
+                  <ul className="key-points-list list-unstyled mb-0 d-flex flex-column gap-2">
+                    {section.keyPoints.map((point, idx) => (
+                      <li key={idx} className="key-point-item d-flex align-items-start gap-2">
+                        <span className="key-point-bullet flex-shrink-0 mt-1">•</span>
+                        <span className="text-sm text-secondary">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Alert Callout Box */}
+              {section.alertBox && (
+                <div className={`alert-box alert-${section.alertBox.type} p-3 p-md-4 rounded-3 mb-4`}>
+                  <div className="d-flex align-items-start gap-3">
+                    <div className="alert-icon-wrapper flex-shrink-0 mt-1">
+                      {section.alertBox.type === 'tip' && <Sparkles size={18} className="text-warning" />}
+                      {section.alertBox.type === 'note' && <BookOpen size={18} className="text-accent" />}
+                      {section.alertBox.type === 'warning' && <AlertTriangle size={18} className="text-danger" />}
+                    </div>
+                    <div>
+                      <h6 className="alert-title fw-bold mb-1">{section.alertBox.title}</h6>
+                      <p className="alert-message mb-0 text-sm">{section.alertBox.message}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Cuplikan Code Praktik Peserta */}
               {section.codeSnippet && (

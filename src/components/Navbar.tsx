@@ -14,6 +14,8 @@ import {
   X,
   Map,
   BookOpen,
+  Radio,
+  Activity,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -108,19 +110,17 @@ export function Navbar({
                 <span className="text-secondary text-xs d-none d-lg-inline">({completedCount}/9 Selesai)</span>
               </div>
 
-              {/* SINGLE Unified Theme Toggle (Always visible, exactly ONE button in DOM) */}
+              {/* Holographic HUD System Trigger */}
               <button
                 type="button"
-                className="nav-btn-icon theme-toggle-btn"
-                onClick={toggleTheme}
-                title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
-                aria-label="Toggle theme"
+                className="nav-btn-icon holo-nav-btn"
+                onClick={() => {
+                  document.body.classList.toggle('holo-overdrive');
+                }}
+                title="Hologram Overdrive FX Mode"
+                aria-label="Toggle Hologram FX"
               >
-                {theme === 'dark' ? (
-                  <Sun size={17} className="text-warning" />
-                ) : (
-                  <Moon size={17} className="text-accent" />
-                )}
+                <Radio size={16} className="text-accent holo-spin-slow" />
               </button>
 
               {/* Mobile Hamburger Toggle (Visible ONLY on small mobile screens) */}

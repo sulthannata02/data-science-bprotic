@@ -22,17 +22,27 @@ export function ResourceModal({ isOpen, onClose, resource, weekNumber }: Resourc
   const isPdf = resource.type === 'pdf';
 
   const handleDownload = () => {
-    // Generate a downloadable dummy file / template if real file not yet provided
-    const content = `# BPROTIC DATA SCIENCE - PERTEMUAN ${weekNumber}\n\nFile: ${resource.filename}\nStatus: Materi Kurikulum BPROTIC 2026\n\nSilakan letakkan file PDF atau notebook di direktori /public/materials/${resource.filename} untuk mengganti file ini.`;
-    const blob = new Blob([content], { type: isPdf ? 'application/pdf' : 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = resource.filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    if (resource.downloadUrl) {
+      // Download the actual file from public/materials
+      const a = document.createElement('a');
+      a.href = resource.downloadUrl;
+      a.download = resource.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } else {
+      // Fallback: generate a placeholder if file not yet provided
+      const content = `# BPROTIC DATA SCIENCE - PERTEMUAN ${weekNumber}\n\nFile: ${resource.filename}\nStatus: Materi belum tersedia.\n\nSilakan tunggu update dari fasilitator.`;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = resource.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
   };
 
   return (

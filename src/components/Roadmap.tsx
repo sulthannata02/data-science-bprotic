@@ -32,7 +32,7 @@ export function Roadmap({
           <span className="badge-section-pill mb-2">
             <Map size={14} className="me-1" /> Roadmap Kurikulum 9 Pertemuan
           </span>
-          <h2 className="section-title fw-bold text-white mb-3">
+          <h2 className="section-title fw-bold mb-3">
             Peta Pembelajaran Terstruktur (3 Fase)
           </h2>
           <p className="section-subtitle mx-auto text-secondary">
@@ -141,7 +141,7 @@ export function Roadmap({
         <div className="matrix-table-card rounded-4 p-4 shadow-lg border border-subtle">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
             <div>
-              <h3 className="fw-bold text-white mb-1">
+              <h3 className="fw-bold mb-1">
                 <Map size={20} className="me-2 text-accent" />
                 Matriks Komparasi 3 Fase Kurikulum
               </h3>
@@ -172,45 +172,45 @@ export function Roadmap({
                 <tr>
                   <td className="td-week fw-bold">Sesi 1 (P1, P4, P7)</td>
                   <td onClick={() => onSelectMeeting(1)} className="td-clickable">
-                    <strong className="text-primary-text">P1: Data Ingestion & Wrangling</strong>
+                    <strong className="d-block">P1: Data Ingestion & Wrangling</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Scraping (BeautifulSoup), SQL Query, dan Pandas Ingestion.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(4)} className="td-clickable">
-                    <strong className="text-primary-text">P4: ML Fundamentals & NLP Basic</strong>
+                    <strong className="d-block">P4: ML Fundamentals & NLP Basic</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Konsep ML, Pipeline ML, Text Cleaning, dan Tokenization.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(7)} className="td-clickable">
-                    <strong className="text-primary-text">P7: Deep Learning & Word Embedding</strong>
+                    <strong className="d-block">P7: Deep Learning & Word Embedding</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Neural Network, keterbatasan BoW, dan Word Embedding.</p>
                   </td>
                 </tr>
                 <tr>
                   <td className="td-week fw-bold">Sesi 2 (P2, P5, P8)</td>
                   <td onClick={() => onSelectMeeting(2)} className="td-clickable">
-                    <strong className="text-primary-text">P2: Preprocessing & Feature Eng.</strong>
+                    <strong className="d-block">P2: Preprocessing & Feature Eng.</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Penanganan Outlier IQR, KNN Imputer, Scaling & Encoding.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(5)} className="td-clickable">
-                    <strong className="text-primary-text">P5: Feature Engineering (BoW & TF-IDF)</strong>
+                    <strong className="d-block">P5: Feature Engineering (BoW & TF-IDF)</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Representasi teks ke numerik (Bag of Words & TF-IDF).</p>
                   </td>
                   <td onClick={() => onSelectMeeting(8)} className="td-clickable">
-                    <strong className="text-primary-text">P8: Transformer, BERT, GPT & LLM</strong>
+                    <strong className="d-block">P8: Transformer, BERT, GPT & LLM</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Self-Attention, arsitektur BERT/GPT, dan inferensi HuggingFace.</p>
                   </td>
                 </tr>
                 <tr>
                   <td className="td-week fw-bold">Sesi 3 (P3, P6, P9)</td>
                   <td onClick={() => onSelectMeeting(3)} className="td-clickable">
-                    <strong className="text-primary-text">P3: Statistical EDA & Wrap-up</strong>
+                    <strong className="d-block">P3: Statistical EDA & Wrap-up</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Univariate, Bivariate, Multivariate, dan Master Pipeline.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(6)} className="td-clickable">
-                    <strong className="text-primary-text">P6: Naïve Bayes & Evaluation</strong>
+                    <strong className="d-block">P6: Naïve Bayes & Evaluation</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Training Naïve Bayes, Confusion Matrix, Precision, Recall, & F1.</p>
                   </td>
                   <td onClick={() => onSelectMeeting(9)} className="td-clickable">
-                    <strong className="text-primary-text">P9: Fine-Tuning LoRA & Gradio Demo</strong>
+                    <strong className="d-block">P9: Fine-Tuning LoRA & Gradio Demo</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">QLoRA 4-bit, HuggingFace fine-tuning, dan web demo Gradio.</p>
                   </td>
                 </tr>

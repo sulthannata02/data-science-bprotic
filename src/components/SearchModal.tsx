@@ -120,7 +120,7 @@ export function SearchModal({ isOpen, onClose, onSelectMeeting }: SearchModalPro
                       <span className="fw-bold text-accent">Pertemuan {meeting.weekNumber}</span>
                       <span className="matched-in-tag">• Ditemukan di {matchedIn}</span>
                     </div>
-                    <h6 className="mb-1 fw-semibold text-primary-text">{meeting.title}</h6>
+                    <h6 className="mb-1 fw-semibold">{meeting.title}</h6>
                     <p className="mb-0 text-secondary text-xs text-truncate" style={{ maxWidth: '480px' }}>
                       {meeting.subtitle}
                     </p>

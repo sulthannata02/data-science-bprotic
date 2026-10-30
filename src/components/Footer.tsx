@@ -44,7 +44,7 @@ export function Footer({ onSelectMeeting, onSelectPhaseFilter }: FooterProps) {
 
           {/* 3 Phases Quick Links */}
           <div className="col-sm-6 col-lg-3">
-            <h6 className="fw-bold text-white mb-3 text-sm text-uppercase">Jalur 3 Fase</h6>
+            <h6 className="fw-bold mb-3 text-sm text-uppercase">Jalur 3 Fase</h6>
             <ul className="footer-links-list list-unstyled text-sm">
               <li className="mb-2">
                 <button
@@ -84,7 +84,7 @@ export function Footer({ onSelectMeeting, onSelectPhaseFilter }: FooterProps) {
 
           {/* Pertemuan Shortcuts */}
           <div className="col-sm-6 col-lg-3">
-            <h6 className="fw-bold text-white mb-3 text-sm text-uppercase">Navigasi Langsung</h6>
+            <h6 className="fw-bold mb-3 text-sm text-uppercase">Navigasi Langsung</h6>
             <div className="d-flex flex-wrap gap-2">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                 <button

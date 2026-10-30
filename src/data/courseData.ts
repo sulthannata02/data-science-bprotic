@@ -1,4 +1,8 @@
 import { Phase, Meeting } from '@/types/course';
+import { meeting1 } from './meetings/meeting1';
+import { meeting2 } from './meetings/meeting2';
+import { meeting3 } from './meetings/meeting3';
+import { meeting4 } from './meetings/meeting4';
 
 export const phasesData: Phase[] = [
   {
@@ -43,141 +47,10 @@ export const phasesData: Phase[] = [
 ];
 
 export const meetingsData: Record<number, Meeting> = {
-  1: {
-    id: 1,
-    phaseId: 'data',
-    weekNumber: 1,
-    phaseMeetingNumber: 1,
-    title: 'Data Ingestion & Wrangling',
-    subtitle:
-      'Ekstraksi data mentah melalui Web Scraping (BeautifulSoup) dan Database SQL ke dalam Pandas DataFrame.',
-    duration: '60 – 90 Menit',
-    level: 'Pemula',
-    pdfResource: {
-      title: 'Slide Minggu 1 - Data Ingestion & Wrangling.pdf',
-      filename: 'BPROTIC_DS_Minggu_01_Ingestion_Wrangling.pdf',
-      fileSize: '3.6 MB',
-      downloadUrl: '/materials/pertemuan-1.pdf',
-    },
-    codeResource: {
-      title: 'Starter Code Minggu 1 - Scraping & SQL Ingestion.ipynb',
-      filename: 'BPROTIC_DS_Minggu_01_Starter.ipynb',
-      type: 'ipynb',
-      url: 'https://colab.research.google.com/',
-    },
-    keyTopics: [
-      'Web Scraping (BeautifulSoup)',
-      'SQL Database Ingestion',
-      'Pandas DataFrame Wrangling',
-      'Data Schema Validation',
-      'Export CSV & Parquet',
-    ],
-    overview:
-      'Fokus pada fondasi awal Data Science: menarik data langsung dari web publik menggunakan requests & BeautifulSoup serta meng-query data relasional (SQL/PostgreSQL) ke dalam struktur Pandas DataFrame.',
-    sections: [],
-  },
-
-  2: {
-    id: 2,
-    phaseId: 'data',
-    weekNumber: 2,
-    phaseMeetingNumber: 2,
-    title: 'Data Preprocessing & Feature Engineering',
-    subtitle:
-      'Pembersihan outlier metode IQR, penanganan missing values (KNN Imputer), scaling, dan feature encoding.',
-    duration: '60 – 90 Menit',
-    level: 'Pemula',
-    pdfResource: {
-      title: 'Slide Minggu 2 - Data Preprocessing & Feature Engineering.pdf',
-      filename: 'BPROTIC_DS_Minggu_02_Preprocessing.pdf',
-      fileSize: '3.8 MB',
-      downloadUrl: '/materials/pertemuan-2.pdf',
-    },
-    codeResource: {
-      title: 'Starter Code Minggu 2 - IQR Outlier & KNN Imputer.ipynb',
-      filename: 'BPROTIC_DS_Minggu_02_Starter.ipynb',
-      type: 'ipynb',
-      url: 'https://colab.research.google.com/',
-    },
-    keyTopics: [
-      'Deteksi Outlier IQR',
-      'KNN Imputer Missing Values',
-      'StandardScaler vs MinMaxScaler',
-      'One-Hot & Target Encoding',
-      'Scikit-Learn Pipeline',
-    ],
-    overview:
-      'Mempelajari teknik persiapan data realistis: membersihkan data kotor, menangani missing values menggunakan algoritma KNN Imputer, eliminasi outlier dengan Interquartile Range (IQR), dan standardisasi fitur numerik/kategorial.',
-    sections: [],
-  },
-
-  3: {
-    id: 3,
-    phaseId: 'data',
-    weekNumber: 3,
-    phaseMeetingNumber: 3,
-    title: 'Statistical Exploratory Data Analysis (EDA)',
-    subtitle:
-      'Analisis statistik univariat, bivariat, dan multivariat end-to-end serta penyusunan master pipeline data.',
-    duration: '75 – 90 Menit',
-    level: 'Pemula',
-    pdfResource: {
-      title: 'Slide Minggu 3 - Statistical EDA & Master Pipeline.pdf',
-      filename: 'BPROTIC_DS_Minggu_03_EDA.pdf',
-      fileSize: '4.2 MB',
-      downloadUrl: '/materials/pertemuan-3.pdf',
-    },
-    codeResource: {
-      title: 'Starter Code Minggu 3 - Statistical EDA & Seaborn Visuals.ipynb',
-      filename: 'BPROTIC_DS_Minggu_03_Starter.ipynb',
-      type: 'ipynb',
-      url: 'https://colab.research.google.com/',
-    },
-    keyTopics: [
-      'Analisis Univariat & Bivariat',
-      'Matriks Korelasi Pearson & Spearman',
-      'Visualisasi Seaborn & Matplotlib',
-      'Uji Hipotesis & Outlier Check',
-      'End-to-End Data Pipeline',
-    ],
-    overview:
-      'Mengeksplorasi data secara mendalam melalui statistik deskriptif dan visualisasi korelasi antar variabel untuk menemukan pola bisnis, anomali, dan insight strategis sebelum tahap pemodelan.',
-    sections: [],
-  },
-
-  4: {
-    id: 4,
-    phaseId: 'ml',
-    weekNumber: 4,
-    phaseMeetingNumber: 1,
-    title: 'Machine Learning Fundamentals & NLP Basic',
-    subtitle:
-      'Pengenalan supervised vs unsupervised learning, alur pipeline ML, text cleaning, dan tokenisasi bahasa Indonesia.',
-    duration: '60 – 90 Menit',
-    level: 'Menengah',
-    pdfResource: {
-      title: 'Slide Minggu 4 - ML Fundamentals & NLP Basics.pdf',
-      filename: 'BPROTIC_DS_Minggu_04_ML_NLP.pdf',
-      fileSize: '3.9 MB',
-      downloadUrl: '/materials/pertemuan-4.pdf',
-    },
-    codeResource: {
-      title: 'Starter Code Minggu 4 - Text Cleaning & Tokenisasi Sastrawi.ipynb',
-      filename: 'BPROTIC_DS_Minggu_04_Starter.ipynb',
-      type: 'ipynb',
-      url: 'https://colab.research.google.com/',
-    },
-    keyTopics: [
-      'Supervised vs Unsupervised ML',
-      'Train-Test Validation Split',
-      'Regex Text Preprocessing',
-      'Tokenisasi & Stemming Sastrawi',
-      'Stopwords Removal Indonesia',
-    ],
-    overview:
-      'Memasuki Fase Machine Learning: memahami konsep pemodelan prediktif serta teknik khusus pembersihan data teks (Natural Language Processing) untuk korpus berbahasa Indonesia.',
-    sections: [],
-  },
+  1: meeting1,
+  2: meeting2,
+  3: meeting3,
+  4: meeting4,
 
   5: {
     id: 5,
@@ -193,7 +66,7 @@ export const meetingsData: Record<number, Meeting> = {
       title: 'Slide Minggu 5 - BoW & TF-IDF Vectorization.pdf',
       filename: 'BPROTIC_DS_Minggu_05_TFIDF.pdf',
       fileSize: '3.5 MB',
-      downloadUrl: '/materials/pertemuan-5.pdf',
+      downloadUrl: '/materials/BPROTIC_DS_Minggu_05_TFIDF.pdf',
     },
     codeResource: {
       title: 'Starter Code Minggu 5 - CountVectorizer & TfidfVectorizer.ipynb',
@@ -227,7 +100,7 @@ export const meetingsData: Record<number, Meeting> = {
       title: 'Slide Minggu 6 - Naïve Bayes & Model Evaluation.pdf',
       filename: 'BPROTIC_DS_Minggu_06_NaiveBayes.pdf',
       fileSize: '4.1 MB',
-      downloadUrl: '/materials/pertemuan-6.pdf',
+      downloadUrl: '/materials/BPROTIC_DS_Minggu_06_NaiveBayes.pdf',
     },
     codeResource: {
       title: 'Starter Code Minggu 6 - MultinomialNB & Confusion Matrix.ipynb',
@@ -261,7 +134,7 @@ export const meetingsData: Record<number, Meeting> = {
       title: 'Slide Minggu 7 - Deep Learning & Word Embedding.pdf',
       filename: 'BPROTIC_DS_Minggu_07_DeepLearning.pdf',
       fileSize: '4.4 MB',
-      downloadUrl: '/materials/pertemuan-7.pdf',
+      downloadUrl: '/materials/BPROTIC_DS_Minggu_07_DeepLearning.pdf',
     },
     codeResource: {
       title: 'Starter Code Minggu 7 - Word2Vec & Cosine Similarity.ipynb',
@@ -295,7 +168,7 @@ export const meetingsData: Record<number, Meeting> = {
       title: 'Slide Minggu 8 - Transformers, BERT & LLM.pdf',
       filename: 'BPROTIC_DS_Minggu_08_Transformers.pdf',
       fileSize: '4.8 MB',
-      downloadUrl: '/materials/pertemuan-8.pdf',
+      downloadUrl: '/materials/BPROTIC_DS_Minggu_08_Transformers.pdf',
     },
     codeResource: {
       title: 'Starter Code Minggu 8 - HuggingFace Pipeline & Indobert.ipynb',
@@ -329,7 +202,7 @@ export const meetingsData: Record<number, Meeting> = {
       title: 'Slide Minggu 9 - LoRA Fine-Tuning & Gradio Demo.pdf',
       filename: 'BPROTIC_DS_Minggu_09_LoRA_Gradio.pdf',
       fileSize: '5.1 MB',
-      downloadUrl: '/materials/pertemuan-9.pdf',
+      downloadUrl: '/materials/BPROTIC_DS_Minggu_09_LoRA_Gradio.pdf',
     },
     codeResource: {
       title: 'Starter Code Minggu 9 - QLoRA & Gradio Interface.ipynb',

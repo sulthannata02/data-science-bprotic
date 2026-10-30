@@ -22,6 +22,7 @@ export default function HomePage() {
     filename: string;
     type: 'pdf' | 'code';
     fileSize?: string;
+    downloadUrl?: string;
   } | null>(null);
 
   const { celebrationTriggered, clearCelebration } = useProgress();

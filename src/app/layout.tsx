@@ -8,7 +8,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#02050c',
+  themeColor: '#0c081e',
 };
 
 const figtree = Figtree({
@@ -56,9 +56,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${figtree.variable} ${jetbrainsMono.variable}`} data-theme="dark">
+    <html lang="id" className={`${figtree.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <meta name="theme-color" content="#0a0f1d" />
+        <meta name="theme-color" content="#0c081e" />
       </head>
       <body>
         <ThemeProvider>

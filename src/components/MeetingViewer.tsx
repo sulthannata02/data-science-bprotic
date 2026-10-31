@@ -4,12 +4,9 @@ import React, { useState, useEffect } from 'react';
 import { Meeting } from '@/types/course';
 import { meetingsData } from '@/data/courseData';
 import { CodeBlock } from '@/components/CodeBlock';
-import { useProgress } from '@/context/ProgressContext';
 import {
   FileText,
   Code2,
-  CheckCircle,
-  CheckCircle2,
   Clock,
   BarChart2,
   BookOpen,
@@ -20,6 +17,8 @@ import {
   Database,
   Sparkles,
   AlertTriangle,
+  ExternalLink,
+  CheckCircle2,
 } from 'lucide-react';
 
 interface MeetingViewerProps {
@@ -35,8 +34,6 @@ interface MeetingViewerProps {
 }
 
 export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: MeetingViewerProps) {
-  const { isMeetingCompleted, toggleMeetingCompletion } = useProgress();
-  const isDone = isMeetingCompleted(meeting.id);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   useEffect(() => {
@@ -55,16 +52,16 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
             <Layers size={18} className="text-accent flex-shrink-0" />
             <div className="custom-dropdown position-relative w-100 w-md-auto">
               <button
-                className="btn-dropdown-select d-flex align-items-center justify-content-between gap-3 text-start"
+                className="btn-dropdown-select d-flex align-items-center justify-content-between gap-2 text-start min-w-0"
                 type="button"
                 id="dropdownMeetingSelect"
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
                 aria-expanded={isDropdownOpen}
               >
-                <span className="fw-semibold text-sm">
+                <span className="fw-semibold text-sm text-truncate">
                   Pertemuan {meeting.weekNumber}: {meeting.title}
                 </span>
-                <ChevronDown size={16} className={`text-secondary transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown size={16} className={`text-secondary flex-shrink-0 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
               {isDropdownOpen && (
                 <ul className="custom-dropdown-menu shadow-lg border border-subtle" aria-labelledby="dropdownMeetingSelect">
@@ -82,9 +79,6 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
                         <span className="text-sm">
                           P{m.weekNumber}: {m.title}
                         </span>
-                        {isMeetingCompleted(m.id) && (
-                          <CheckCircle2 size={14} className="text-success ms-2" />
-                        )}
                       </button>
                     </li>
                   ))}
@@ -98,13 +92,10 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
         <div className="quick-jump-ribbon d-flex align-items-center gap-2 mt-3 overflow-x-auto pb-1">
           {Object.values(meetingsData).map((m) => {
             const isSelected = m.id === meeting.id;
-            const isMCompleted = isMeetingCompleted(m.id);
             return (
               <button
                 key={m.id}
-                className={`quick-meeting-btn phase-${m.phaseId} ${isSelected ? 'active' : ''} ${
-                  isMCompleted ? 'is-completed' : ''
-                }`}
+                className={`quick-meeting-btn phase-${m.phaseId} ${isSelected ? 'active' : ''}`}
                 onClick={() => onSelectMeeting(m.id)}
                 title={`P${m.id}: ${m.title}`}
               >
@@ -120,7 +111,6 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
                   {m.id === 8 && 'BERT, GPT & LLM'}
                   {m.id === 9 && 'LoRA & Gradio Demo'}
                 </span>
-                {isMCompleted && <CheckCircle2 size={13} className="text-success ms-1 flex-shrink-0" />}
               </button>
             );
           })}
@@ -200,25 +190,18 @@ export function MeetingViewer({ meeting, onSelectMeeting, onOpenResource }: Meet
                 <span>Dataset Nasabah (.csv)</span>
               </a>
             )}
-          </div>
 
-          {/* Mark as Completed Button */}
-          <button
-            className={`btn-toggle-complete flex-grow-1 flex-sm-grow-0 justify-content-center ${isDone ? 'completed' : ''}`}
-            onClick={() => toggleMeetingCompletion(meeting.id)}
-          >
-            {isDone ? (
-              <>
-                <CheckCircle2 size={18} className="text-success flex-shrink-0" />
-                <span>Pertemuan Ini Selesai</span>
-              </>
-            ) : (
-              <>
-                <CheckCircle size={18} className="flex-shrink-0" />
-                <span>Tandai Selesai</span>
-              </>
-            )}
-          </button>
+            <a
+              href="https://colab.research.google.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-action-tool flex-grow-1 flex-sm-grow-0 justify-content-center"
+              title="Buka Google Colab di tab baru"
+            >
+              <ExternalLink size={16} className="text-primary-color flex-shrink-0" />
+              <span>Buka Google Colab</span>
+            </a>
+          </div>
         </div>
       </header>
 

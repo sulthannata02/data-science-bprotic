@@ -3,20 +3,20 @@
 import React, { useState, useEffect } from 'react';
 import { meetingsData } from '@/data/courseData';
 import { PhaseId } from '@/types/course';
-import { useProgress } from '@/context/ProgressContext';
-import { Navbar } from '@/components/Navbar';
-import { Hero } from '@/components/Hero';
-import { Roadmap } from '@/components/Roadmap';
+import { EduSphereNavbar, EduSphereTab } from '@/components/EduSphereNavbar';
+import { EduSphereBento } from '@/components/EduSphereBento';
 import { MeetingViewer } from '@/components/MeetingViewer';
+import { Roadmap } from '@/components/Roadmap';
+import { DatasetView } from '@/components/DatasetView';
 import { SearchModal } from '@/components/SearchModal';
 import { ResourceModal } from '@/components/ResourceModal';
-import { Footer } from '@/components/Footer';
-import { Sparkles, X } from 'lucide-react';
 
 export default function HomePage() {
+  const [activeTab, setActiveTab] = useState<EduSphereTab>('beranda');
   const [activeMeetingId, setActiveMeetingId] = useState<number>(1);
   const [selectedPhaseFilter, setSelectedPhaseFilter] = useState<PhaseId | 'all'>('all');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+
   const [activeResource, setActiveResource] = useState<{
     title: string;
     filename: string;
@@ -24,8 +24,6 @@ export default function HomePage() {
     fileSize?: string;
     downloadUrl?: string;
   } | null>(null);
-
-  const { celebrationTriggered, clearCelebration } = useProgress();
 
   // Keyboard shortcut: Ctrl+K or Cmd+K to open search
   useEffect(() => {
@@ -45,89 +43,125 @@ export default function HomePage() {
     if (meeting && selectedPhaseFilter !== 'all' && selectedPhaseFilter !== meeting.phaseId) {
       setSelectedPhaseFilter(meeting.phaseId);
     }
-    const elem = document.getElementById('materi');
-    if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
-  const handleStartLearning = () => {
-    handleSelectMeeting(1);
+  const handleOpenMateri = (id: number) => {
+    handleSelectMeeting(id);
+    setActiveTab('materi');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleExploreRoadmap = () => {
-    const elem = document.getElementById('roadmap');
-    if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleOpenRoadmap = () => {
+    setActiveTab('roadmap');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenDataset = () => {
+    setActiveTab('dataset');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const currentMeeting = meetingsData[activeMeetingId] || meetingsData[1];
 
   return (
-    <main className="main-layout position-relative">
-      {/* Toast Notification Celebration */}
-      {celebrationTriggered && (
-        <aside
-          aria-label="Notifikasi progres"
-          className="celebration-toast d-flex align-items-center justify-content-between p-3 rounded-4 shadow-lg border"
-        >
-          <div className="d-flex align-items-center gap-2">
-            <span className="toast-icon">🎉</span>
-            <div>
-              <div className="fw-bold text-sm">Hebat! Pertemuan Ditandai Selesai!</div>
-              <div className="text-xs text-secondary">Progres belajarmu telah tersimpan secara otomatis.</div>
-            </div>
-          </div>
-          <button className="btn-close-toast ms-3" onClick={clearCelebration}>
-            <X size={16} />
-          </button>
-        </aside>
-      )}
+    <div className="edusphere-viewport-canvas">
+      {/* Background Decorative Mesh Glows */}
+      <div className="edusphere-mesh-glow glow-top-center"></div>
+      <div className="edusphere-mesh-glow glow-bottom-left"></div>
+      <div className="edusphere-mesh-glow glow-bottom-right"></div>
 
-      {/* Navigation Bar */}
-      <Navbar
-        activeMeetingId={activeMeetingId}
-        onSelectMeeting={handleSelectMeeting}
-        selectedPhaseFilter={selectedPhaseFilter}
-        onSelectPhaseFilter={setSelectedPhaseFilter}
-        onOpenSearch={() => setIsSearchOpen(true)}
-      />
-
-      {/* Hero Section */}
-      <Hero
-        onStartLearning={handleStartLearning}
-        onExploreRoadmap={handleExploreRoadmap}
-        onOpenSearch={() => setIsSearchOpen(true)}
-      />
-
-      {/* Roadmap Section */}
-      <Roadmap
-        onSelectMeeting={handleSelectMeeting}
-        selectedPhaseFilter={selectedPhaseFilter}
-        onSelectPhaseFilter={setSelectedPhaseFilter}
-      />
-
-      {/* Main Content Area: Meeting Details */}
-      <section className="container py-4 py-md-5 px-3 px-lg-4">
-        <MeetingViewer
-          meeting={currentMeeting}
-          onSelectMeeting={handleSelectMeeting}
-          onOpenResource={(res) => setActiveResource(res)}
+      <div className="container-fluid edusphere-main-container">
+        {/* Top Navbar */}
+        <EduSphereNavbar
+          activeTab={activeTab}
+          onSelectTab={setActiveTab}
+          onOpenSearch={() => setIsSearchOpen(true)}
+          onSelectMeeting={handleOpenMateri}
         />
-      </section>
 
-      {/* Footer */}
-      <Footer
-        onSelectMeeting={handleSelectMeeting}
-        onSelectPhaseFilter={setSelectedPhaseFilter}
-      />
+        {/* Dynamic Views */}
+        <main className="edusphere-view-content my-4">
+          {activeTab === 'beranda' && (
+            <EduSphereBento
+              onSelectMeeting={handleSelectMeeting}
+              onOpenMateri={handleOpenMateri}
+              onOpenRoadmap={handleOpenRoadmap}
+              onOpenDataset={handleOpenDataset}
+              onOpenResource={(res) => setActiveResource(res)}
+            />
+          )}
 
-      {/* Modals */}
+          {activeTab === 'materi' && (
+            <div className="edusphere-glass-card p-4 p-md-5 animate-fade-in">
+              <div className="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom-glass">
+                <button
+                  type="button"
+                  className="btn-glass-secondary d-inline-flex align-items-center gap-2 text-xs py-2 px-3"
+                  onClick={() => setActiveTab('beranda')}
+                >
+                  <span>← Kembali ke Beranda</span>
+                </button>
+                <span className="text-xs text-muted">
+                  Mode Presentasi Silabus & Praktikum // Pertemuan {currentMeeting.weekNumber}
+                </span>
+              </div>
+
+              <MeetingViewer
+                meeting={currentMeeting}
+                onSelectMeeting={handleSelectMeeting}
+                onOpenResource={(res) => setActiveResource(res)}
+              />
+            </div>
+          )}
+
+          {activeTab === 'roadmap' && (
+            <div className="edusphere-glass-card p-4 p-md-5 animate-fade-in">
+              <div className="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom-glass">
+                <button
+                  type="button"
+                  className="btn-glass-secondary d-inline-flex align-items-center gap-2 text-xs py-2 px-3"
+                  onClick={() => setActiveTab('beranda')}
+                >
+                  <span>← Kembali ke Beranda</span>
+                </button>
+                <span className="text-xs text-muted">Peta Kurikulum 3 Fase (Data, ML, AI)</span>
+              </div>
+
+              <Roadmap
+                onSelectMeeting={handleOpenMateri}
+                selectedPhaseFilter={selectedPhaseFilter}
+                onSelectPhaseFilter={setSelectedPhaseFilter}
+              />
+            </div>
+          )}
+
+          {activeTab === 'dataset' && (
+            <div className="edusphere-glass-card p-4 p-md-5 animate-fade-in">
+              <div className="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom-glass">
+                <button
+                  type="button"
+                  className="btn-glass-secondary d-inline-flex align-items-center gap-2 text-xs py-2 px-3"
+                  onClick={() => setActiveTab('beranda')}
+                >
+                  <span>← Kembali ke Beranda</span>
+                </button>
+                <span className="text-xs text-muted">Dokumentasi & Download Dataset Praktikum</span>
+              </div>
+
+              <DatasetView onSelectMeeting={handleOpenMateri} />
+            </div>
+          )}
+        </main>
+      </div>
+
+      {/* Global Search & Resource Modals */}
       <SearchModal
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
-        onSelectMeeting={handleSelectMeeting}
+        onSelectMeeting={(id) => {
+          handleSelectMeeting(id);
+          setActiveTab('materi');
+        }}
       />
 
       <ResourceModal
@@ -136,6 +170,6 @@ export default function HomePage() {
         resource={activeResource}
         weekNumber={currentMeeting.weekNumber}
       />
-    </main>
+    </div>
   );
 }

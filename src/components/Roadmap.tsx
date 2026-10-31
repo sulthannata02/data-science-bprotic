@@ -1,10 +1,9 @@
 'use client';
 
 import React from 'react';
-import { meetingsData, phasesData } from '@/data/courseData';
-import { PhaseId, Meeting } from '@/types/course';
-import { useProgress } from '@/context/ProgressContext';
-import { CheckCircle2, Clock, BarChart2, ArrowRight, Map, Sparkles, Database, Cpu } from 'lucide-react';
+import { meetingsData } from '@/data/courseData';
+import { PhaseId } from '@/types/course';
+import { Clock, BarChart2, ArrowRight, Map, Sparkles, Database, Cpu } from 'lucide-react';
 
 interface RoadmapProps {
   onSelectMeeting: (meetingId: number) => void;
@@ -17,35 +16,33 @@ export function Roadmap({
   selectedPhaseFilter,
   onSelectPhaseFilter,
 }: RoadmapProps) {
-  const { isMeetingCompleted } = useProgress();
-
   const filteredMeetings = Object.values(meetingsData).filter((m) => {
     if (selectedPhaseFilter === 'all') return true;
     return m.phaseId === selectedPhaseFilter;
   });
 
   return (
-    <section className="roadmap-section py-5" id="roadmap">
-      <div className="container px-3 px-lg-4">
+    <section className="roadmap-section py-2 py-md-3" id="roadmap">
+      <div className="container-fluid px-0">
         {/* Section Title */}
-        <div className="text-center mb-5">
-          <span className="badge-section-pill mb-2">
-            <Map size={14} className="me-1" /> Roadmap Kurikulum 9 Pertemuan
+        <div className="text-center mb-4">
+          <span className="badge-pill-orange mb-2 d-inline-block">
+            <Map size={14} className="me-1" /> Roadmap 3 Fase & 9 Sesi
           </span>
-          <h2 className="section-title fw-bold mb-3">
-            Peta Pembelajaran Terstruktur (3 Fase)
+          <h2 className="section-title fw-bold mb-2">
+            Peta Kurikulum Terstruktur
           </h2>
-          <p className="section-subtitle mx-auto text-secondary">
+          <p className="section-subtitle mx-auto text-secondary mb-0">
             Disusun secara berjenjang dari pembersihan data mentah hingga pengembangan solusi AI modern siap demo.
           </p>
 
           {/* Filter Pills */}
-          <div className="d-flex flex-wrap justify-content-center gap-2 mt-4">
+          <div className="d-flex flex-wrap justify-content-center gap-2 mt-3">
             <button
               className={`filter-chip ${selectedPhaseFilter === 'all' ? 'active' : ''}`}
               onClick={() => onSelectPhaseFilter('all')}
             >
-              Semua Pertemuan (1 - 9)
+              Semua Sesi (1 - 9)
             </button>
             <button
               className={`filter-chip chip-data ${selectedPhaseFilter === 'data' ? 'active' : ''}`}
@@ -69,30 +66,20 @@ export function Roadmap({
         </div>
 
         {/* Grid of Meeting Cards */}
-        <div className="row g-4 mb-5">
+        <div className="row g-3 g-lg-4 mb-4">
           {filteredMeetings.map((meeting) => {
-            const isDone = isMeetingCompleted(meeting.id);
             return (
-              <div key={meeting.id} className="col-md-6 col-lg-4">
+              <div key={meeting.id} className="col-12 col-md-6 col-lg-4">
                 <div
-                  className={`meeting-card h-100 p-4 rounded-4 d-flex flex-column phase-${meeting.phaseId} ${
-                    isDone ? 'completed-card' : ''
-                  }`}
+                  className={`meeting-card h-100 p-3 p-md-4 rounded-4 d-flex flex-column phase-${meeting.phaseId}`}
                   onClick={() => onSelectMeeting(meeting.id)}
                 >
-                  {/* Top Bar: Week Badge, Phase, Status */}
-                  <div className="d-flex justify-content-between align-items-center mb-3">
-                    <span className="meeting-badge">Pertemuan {meeting.weekNumber}</span>
-                    <div className="d-flex align-items-center gap-2">
-                      <span className={`phase-pill phase-${meeting.phaseId}`}>
-                        Fase {meeting.phaseId.toUpperCase()}
-                      </span>
-                      {isDone && (
-                        <span className="badge-done" title="Sudah Selesai Dipelajari">
-                          <CheckCircle2 size={16} className="text-success" />
-                        </span>
-                      )}
-                    </div>
+                  {/* Top Bar: Week Badge & Phase */}
+                  <div className="d-flex justify-content-between align-items-center mb-2">
+                    <span className="badge-week-tag">Pertemuan {meeting.weekNumber}</span>
+                    <span className={`badge-phase-outline phase-${meeting.phaseId}`}>
+                      Fase {meeting.phaseId.toUpperCase()}
+                    </span>
                   </div>
 
                   {/* Title & Subtitle */}
@@ -102,27 +89,27 @@ export function Roadmap({
                   </p>
 
                   {/* Key Topic Pills */}
-                  <div className="d-flex flex-wrap gap-1 mb-4">
+                  <div className="d-flex flex-wrap gap-1 mb-3">
                     {meeting.keyTopics.slice(0, 3).map((topic, i) => (
                       <span key={i} className="topic-pill">
                         {topic}
                       </span>
                     ))}
                     {meeting.keyTopics.length > 3 && (
-                      <span className="topic-pill topic-pill-more">
+                      <span className="topic-pill">
                         +{meeting.keyTopics.length - 3} topik
                       </span>
                     )}
                   </div>
 
                   {/* Footer Meta & Button */}
-                  <div className="meeting-card-footer pt-3 border-top border-subtle d-flex align-items-center justify-content-between mt-auto">
+                  <div className="meeting-card-footer pt-3 border-top d-flex align-items-center justify-content-between mt-auto">
                     <div className="d-flex align-items-center gap-3 text-xs text-secondary">
                       <span className="d-flex align-items-center gap-1">
                         <Clock size={13} /> {meeting.duration}
                       </span>
                       <span className="d-flex align-items-center gap-1">
-                        <BarChart2 size={13} /> {meeting.level}
+                        <BarChart2 size={13} /> Level: {meeting.level}
                       </span>
                     </div>
 
@@ -138,39 +125,42 @@ export function Roadmap({
         </div>
 
         {/* Comparison Matrix Table (Fase 1 vs Fase 2 vs Fase 3) */}
-        <div className="matrix-table-card rounded-4 p-3 p-sm-4 shadow-lg border border-subtle">
+        <div className="matrix-table-card rounded-4 p-3 p-sm-4 border">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
             <div>
-              <h3 className="fw-bold mb-1">
-                <Map size={20} className="me-2 text-accent" />
+              <h4 className="fw-bold mb-1 text-primary-color">
+                <Map size={18} className="me-2" />
                 Matriks Komparasi 3 Fase Kurikulum
-              </h3>
+              </h4>
               <p className="text-secondary text-sm mb-0">
-                Peta kurikulum komparatif agar mahasiswa memahami kesinambungan antara Data, Machine Learning, dan AI.
+                Peta kurikulum komparatif untuk memudahkan pemateri dan mahasiswa melihat kesinambungan antara Data, Machine Learning, dan AI.
               </p>
             </div>
-            <span className="badge-integrated">9 Pertemuan Terintegrasi</span>
+            <span className="badge-pill-orange">9 Pertemuan Terintegrasi</span>
           </div>
 
+          <div className="d-md-none text-xs text-secondary mb-2 fst-italic">
+            👈 Geser tabel ke kanan untuk melihat perbandingan fase lengkap 👉
+          </div>
           <div className="table-responsive">
             <table className="table-custom w-100">
               <thead>
                 <tr>
-                  <th style={{ width: '12%' }}>Minggu / Sesi</th>
-                  <th style={{ width: '28%' }} className="th-data">
-                    <Database size={14} className="me-1" /> Fase 1: Data
+                  <th style={{ width: '15%' }}>Sesi Kurikulum</th>
+                  <th style={{ width: '28%' }}>
+                    <Database size={14} className="me-1 text-info" /> Fase 1: Data
                   </th>
-                  <th style={{ width: '30%' }} className="th-ml">
-                    <Cpu size={14} className="me-1" /> Fase 2: Machine Learning
+                  <th style={{ width: '28%' }}>
+                    <Cpu size={14} className="me-1 text-purple" /> Fase 2: Machine Learning
                   </th>
-                  <th style={{ width: '30%' }} className="th-ai">
-                    <Sparkles size={14} className="me-1" /> Fase 3: AI Modern
+                  <th style={{ width: '29%' }}>
+                    <Sparkles size={14} className="me-1 text-danger" /> Fase 3: AI Modern
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="td-week fw-bold">Sesi 1 (P1, P4, P7)</td>
+                  <td className="fw-bold">Sesi 1 (P1, P4, P7)</td>
                   <td onClick={() => onSelectMeeting(1)} className="td-clickable">
                     <strong className="d-block">P1: Data Ingestion & Wrangling</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Scraping (BeautifulSoup), SQL Query, dan Pandas Ingestion.</p>
@@ -185,7 +175,7 @@ export function Roadmap({
                   </td>
                 </tr>
                 <tr>
-                  <td className="td-week fw-bold">Sesi 2 (P2, P5, P8)</td>
+                  <td className="fw-bold">Sesi 2 (P2, P5, P8)</td>
                   <td onClick={() => onSelectMeeting(2)} className="td-clickable">
                     <strong className="d-block">P2: Preprocessing & Feature Eng.</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Penanganan Outlier IQR, KNN Imputer, Scaling & Encoding.</p>
@@ -200,7 +190,7 @@ export function Roadmap({
                   </td>
                 </tr>
                 <tr>
-                  <td className="td-week fw-bold">Sesi 3 (P3, P6, P9)</td>
+                  <td className="fw-bold">Sesi 3 (P3, P6, P9)</td>
                   <td onClick={() => onSelectMeeting(3)} className="td-clickable">
                     <strong className="d-block">P3: Statistical EDA & Wrap-up</strong>
                     <p className="text-secondary text-xs mb-0 mt-1">Univariate, Bivariate, Multivariate, dan Master Pipeline.</p>
